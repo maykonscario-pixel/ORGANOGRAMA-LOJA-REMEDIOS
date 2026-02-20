@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organograma e Fluxo WMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#ffffff',
+                primaryTextColor: '#1e293b',
+                primaryBorderColor: '#cbd5e1',
+                lineColor: '#64748b',
+                fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, sans-serif'
+            },
+            flowchart: { 
+          curve: 'basis',
+                nodeSpacing: 50,
+                rankSpacing: 60
+            }
+        });
+    </script>
+    <style>
+        /* Estilos geniais para destacar ao máximo as linhas de cobertura (tracejadas) */
+        .mermaid .edgePath path[stroke-dasharray] {
+            stroke: #dc2626 !important; /* Vermelho forte */
+            stroke-width: 3.5px !important;
+            animation: moveDash 30s linear infinite;
+        }
+        
+        .mermaid .edgeLabel {
+            background-color: #fee2e2 !important; /* Fundo vermelho claro */
+            color: #991b1b !important; /* Texto vermelho escuro */
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 13px !important;
+            font-weight: 800 !important;
+            border: 2px solid #f87171 !important;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Animação para dar a sensação de fluxo nas coberturas */
+        @keyframes moveDash {
+            to {
+                stroke-dashoffset: -1000;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 p-4 md:p-8 min-h-screen font-sans text-slate-800">
+    
+    <div class="max-w-7xl mx-auto space-y-6">
+        
+        <!-- Cabeçalho -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-extrabold text-slate-800 tracking-tight">Organograma Operacional WMS</h1>
+                <p class="text-slate-500 font-medium mt-1">Mapeamento de Posições, Hierarquia e Rede de Coberturas</p>
+            </div>
+            <div class="bg-blue-50 text-blue-700 px-5 py-3 rounded-xl font-bold border border-blue-200 flex items-center gap-2 shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Equipe: 9 Colaboradores
+            </div>
+        </div>
+
+        <!-- Painel de Informações e Legenda -->
+        <div class="grid md:grid-cols-2 gap-6">
+            
+            <!-- Legenda Visual -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-lg font-bold text-slate-800 mb-5 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                    Legenda de Conexões
+                </h2>
+                <div class="space-y-5">
+                    <div class="flex items-center gap-4">
+                        <div class="h-1.5 w-10 bg-slate-800 rounded-full"></div>
+                        <span class="text-sm text-slate-700"><strong>Hierarquia Direta:</strong> Subordinação ao Encarregado da operação.</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="h-[2px] w-10 bg-slate-400"></div>
+                        <span class="text-sm text-slate-700"><strong>Alocação:</strong> Ligação do colaborador com sua área principal.</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-3 bg-red-50 rounded-lg border border-red-100">
+                        <div class="h-[3px] w-10 border-b-4 border-dashed border-red-600"></div>
+                        <span class="text-sm text-red-700"><strong>Fluxo de Cobertura (Atenção Máxima):</strong> Responsabilidade de cobrir a posição/almoço do colega.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumo das Coberturas Textual -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-lg font-bold text-slate-800 mb-5 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-500"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    Matriz de Cobertura
+                </h2>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3 text-sm text-slate-700 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <span class="flex items-center justify-center bg-red-100 text-red-700 font-bold h-6 w-6 rounded-full shrink-0">1</span>
+                        <span>A <strong>1ª Posição de Conferência</strong> garante o andamento da área de <strong>Devolução/Garantia</strong> durante o almoço.</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-slate-700 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <span class="flex items-center justify-center bg-red-100 text-red-700 font-bold h-6 w-6 rounded-full shrink-0">2</span>
+                        <span>A <strong>2ª Posição de Conferência</strong> presta suporte cobrindo o almoço da área de <strong>Expedição</strong>.</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-slate-700 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <span class="flex items-center justify-center bg-red-100 text-red-700 font-bold h-6 w-6 rounded-full shrink-0">3</span>
+                        <span>A <strong>1ª Posição de Coleta</strong> atua como backup cobrindo a <strong>2ª Posição de Conferência</strong>.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- O Fluxograma / Organograma Interativo -->
+        <div class="bg-white p-2 md:p-8 rounded-2xl shadow-sm border border-slate-200 overflow-x-auto relative">
+            
+            <div class="mermaid min-w-[900px] flex justify-center">
+                graph TD
+                    %% DEFINIÇÃO DE ESTILOS PARA OS BLOCOS
+                    classDef enc fill:#0f172a,stroke:#0f172a,color:#ffffff,font-weight:bold,rx:8,ry:8;
+                    classDef area fill:#f8fafc,stroke:#cbd5e1,stroke-width:2px,color:#0f172a,font-weight:bold,rx:6,ry:6;
+                    classDef pos fill:#ffffff,stroke:#e2e8f0,stroke-width:2px,color:#334155,rx:4,ry:4;
+
+                    %% TOPO DA HIERARQUIA
+                    ENC["👑 ENCARREGADO DO ESTOQUE<br/><small>(1 Pessoa | Gestão 3P e Validação)</small>"]:::enc
+
+                    %% DEPARTAMENTOS / ÁREAS (Ordenados para evitar cruzamento de linhas)
+                    DEV_AREA["🔄 DEVOLUÇÃO E GARANTIA"]:::area
+                    CONF_AREA["📦 CONFERÊNCIA ENTRADA"]:::area
+                    COL_AREA["🛒 COLETA"]:::area
+                    EXP_AREA["🚚 EXPEDIÇÃO"]:::area
+                    ARM_AREA["🏭 ARMAZENAGEM"]:::area
+
+                    %% LIGAÇÃO DO ENCARREGADO COM AS ÁREAS (Linha Sólida Grossa)
+                    ENC === DEV_AREA
+                    ENC === CONF_AREA
+                    ENC === COL_AREA
+                    ENC === EXP_AREA
+                    ENC === ARM_AREA
+
+                    %% DEFINIÇÃO DAS POSIÇÕES DETALHADAS
+                    DEV1["<b>Posição Única</b><br/><small>Validação Processos<br/>Coleta/Armazenagem</small>"]:::pos
+                    
+                    CONF1["<b>1ª Posição</b><br/><small>Abast. via CD<br/>Armazenagem</small>"]:::pos
+                    CONF2["<b>2ª Posição</b><br/><small>Abast. via Moto<br/>Armazenagem</small>"]:::pos
+                    
+                    COL1["<b>1ª Posição</b><br/><small>Coleta Diária<br/>Armazenagem</small>"]:::pos
+                    COL2["<b>2ª Posição</b><br/><small>Abast. Shopping<br/>Armazenagem</small>"]:::pos
+                    
+                    EXP1["<b>1ª Posição</b><br/><small>Gestão/Rotas<br/>Transferências</small>"]:::pos
+                    EXP2["<b>2ª Posição</b><br/><small>Gerenciamento<br/>Rotas/Devolução</small>"]:::pos
+                    
+                    ARM1["<b>Posição Única</b><br/><small>Inventários<br/>Coleta</small>"]:::pos
+
+                    %% ALOCAÇÃO DA POSIÇÃO DENTRO DA ÁREA (Linha Fina Normal)
+                    DEV_AREA --- DEV1
+                    
+                    CONF_AREA --- CONF1
+                    CONF_AREA --- CONF2
+                    
+                    COL_AREA --- COL1
+                    COL_AREA --- COL2
+                    
+                    EXP_AREA --- EXP1
+                    EXP_AREA --- EXP2
+                    
+                    ARM_AREA --- ARM1
+
+                    %% --- DESTAQUE DE COBERTURAS ---
+                    %% Estas linhas serão vermelhas, tracejadas e grossas automaticamente pelo CSS acima
+                    
+                    CONF1 -.->|1. Cobre Almoço| DEV1
+                    CONF2 -.->|2. Cobre Expedição| EXP_AREA
+                    COL1 -.->|3. Cobre Posição 2| CONF2
+            </div>
+            
+        </div>
+    </div>
+
+</body>
+</html>
